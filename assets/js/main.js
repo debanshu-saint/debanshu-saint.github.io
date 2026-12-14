@@ -276,6 +276,7 @@ if(typeof ScrollReveal !== 'undefined'){
    sr.reveal('.services__card', {interval: 100})
    sr.reveal('.skills__description')
    sr.reveal('.skills__card', {interval: 100})
+   sr.reveal('.certs__card', {interval: 100})
       sr.reveal('.contact__form', {origin: 'left'})
    sr.reveal('.contact__card', {origin: 'right', interval: 100})
    sr.reveal('.footer__container > *', {interval: 100})

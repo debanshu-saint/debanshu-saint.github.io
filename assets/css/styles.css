@@ -852,6 +852,77 @@ img {
 
 
 
+/*=============== CERTIFICATIONS SECTION ===============*/
+.certs__content{
+  row-gap: 1rem;
+  max-width: 700px;
+  margin-inline: auto;
+}
+
+.certs__card{
+  display: grid;
+  row-gap: 1.25rem;
+  align-content: space-between;
+  padding: 1.5rem;
+  background: linear-gradient(180deg, var(--container-color) 0%, hsla(var(--hue), 8%, 10%, 0.4) 100%);
+  border: 1px solid var(--border-color);
+  border-radius: 1.25rem;
+  transition: border-color 0.4s, transform 0.4s;
+}
+
+.certs__card:hover{
+  border-color: var(--first-color);
+  transform: translateY(-0.25rem);
+}
+
+.certs__top{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.certs__icon{
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: hsla(var(--hue), 75%, 60%, 0.12);
+  color: var(--first-color);
+  font-size: 1.35rem;
+}
+
+.certs__tag{
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 2rem;
+  color: var(--white-color);
+  font-size: var(--smaller-font-size);
+}
+
+.certs__name{
+  font-size: var(--h3-font-size);
+  font-weight: var(--font-medium);
+  margin-bottom: 0.25rem;
+}
+
+.certs__issuer{
+  color: var(--white-color);
+  font-size: var(--small-font-size);
+  margin-bottom: 0.5rem;
+}
+
+.certs__date{
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.35rem;
+  font-size: var(--smaller-font-size);
+}
+
+.certs__date i{
+  color: var(--first-color);
+}
+
 /*=============== CONTACT SECTION ===============*/
 .contact__content{
   row-gap: 2rem;
@@ -1267,5 +1338,20 @@ img {
 @media (hover: none), (width < 1150px){
   .cursor{
     display: none;
+  }
+}
+
+/* Certifications grid */
+@media (width >= 768px){
+  .certs__content{
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 800px;
+  }
+}
+
+@media (width >= 1150px){
+  .certs__content{
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 1000px;
   }
 }
