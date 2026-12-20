@@ -151,7 +151,7 @@ testimonialsSliders.forEach(slider =>{
 /*=============== CONTACT FORM (Web3Forms) ===============*/
 // Messages from the form are emailed to the address you registered at https://web3forms.com
 // Paste your free access key below (it is safe to keep it in public code).
-const WEB3FORMS_KEY = 'YOUR_ACCESS_KEY'
+const WEB3FORMS_KEY = '9b1e9c5a-0cad-4837-aef8-a6e87815cc6e'
 
 const contactForm = document.getElementById('contact-form'),
       contactMessage = document.getElementById('contact-message')
