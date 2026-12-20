@@ -322,6 +322,11 @@ img {
   opacity: 1;
 }
 
+/* Keep the "Contact me" button text readable when its section is active */
+.nav__contact.active-link{
+  color: var(--black-color);
+}
+
 
 /*=============== HOME SECTION ===============*/
 .home{

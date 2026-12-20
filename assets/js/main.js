@@ -148,46 +148,62 @@ testimonialsSliders.forEach(slider =>{
    })
 })
 
-/*=============== CONTACT EMAIL JS ===============*/
-// The code for sending emails is a sample test.
-// Create your account at https://www.emailjs.com/ and paste your own keys here.
-const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID',
-      EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID',
-      EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY'
+/*=============== CONTACT FORM (Web3Forms) ===============*/
+// Messages from the form are emailed to the address you registered at https://web3forms.com
+// Paste your free access key below (it is safe to keep it in public code).
+const WEB3FORMS_KEY = 'YOUR_ACCESS_KEY'
 
 const contactForm = document.getElementById('contact-form'),
       contactMessage = document.getElementById('contact-message')
 
-const sendEmail = (e) =>{
+const showContactMessage = (text) =>{
+   contactMessage.textContent = text
+   setTimeout(() => contactMessage.textContent = '', 6000)
+}
+
+const sendEmail = async (e) =>{
    // Prevent the page from reloading
    e.preventDefault()
 
-   const notConfigured = [EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, EMAILJS_PUBLIC_KEY]
-                         .some(v => v.startsWith('YOUR_'))
-
-   if(notConfigured || typeof emailjs === 'undefined'){
-      contactMessage.textContent = 'Message not sent (email service not set up yet) ❌'
-      setTimeout(() => contactMessage.textContent = '', 5000)
+   if(WEB3FORMS_KEY.startsWith('YOUR_')){
+      showContactMessage('Message not sent (email service not set up yet) ❌')
       return
    }
 
-   // serviceID - templateID - #form - publicKey
-   emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, '#contact-form', {publicKey: EMAILJS_PUBLIC_KEY})
-      .then(() =>{
-         // Show sent message
-         contactMessage.textContent = 'Message sent successfully ✅'
+   const button = contactForm.querySelector('button[type="submit"]'),
+         buttonHTML = button.innerHTML
 
-         // Clear input fields
+   button.disabled = true
+   button.textContent = 'Sending...'
+
+   try{
+      const data = Object.fromEntries(new FormData(contactForm))
+
+      const response = await fetch('https://api.web3forms.com/submit', {
+         method: 'POST',
+         headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+         body: JSON.stringify({
+            ...data,
+            access_key: WEB3FORMS_KEY,
+            subject: 'New message from your portfolio website',
+            from_name: 'Portfolio website'
+         })
+      })
+      const result = await response.json()
+
+      if(result.success){
+         // Show sent message and clear input fields
+         showContactMessage('Message sent successfully ✅')
          contactForm.reset()
-      })
-      .catch(() =>{
-         // Show error message
-         contactMessage.textContent = 'Message not sent (service error) ❌'
-      })
-      .finally(() =>{
-         // Remove message after five seconds
-         setTimeout(() => contactMessage.textContent = '', 5000)
-      })
+      }else{
+         showContactMessage('Message not sent, please try again ❌')
+      }
+   }catch(error){
+      showContactMessage('Message not sent (network error) ❌')
+   }finally{
+      button.disabled = false
+      button.innerHTML = buttonHTML
+   }
 }
 if(contactForm) contactForm.addEventListener('submit', sendEmail)
 

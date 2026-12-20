@@ -423,18 +423,21 @@
                   <form class="contact__form" id="contact-form">
                      <div class="contact__group">
                         <label for="user_name" class="contact__label">Name</label>
-                        <input type="text" id="user_name" name="user_name" class="contact__input" placeholder="Name" required>
+                        <input type="text" id="user_name" name="name" autocomplete="name" class="contact__input" placeholder="Name" required>
                      </div>
 
                      <div class="contact__group">
                         <label for="user_email" class="contact__label">Email</label>
-                        <input type="email" id="user_email" name="user_email" class="contact__input" placeholder="Email" required>
+                        <input type="email" id="user_email" name="email" autocomplete="email" class="contact__input" placeholder="Email" required>
                      </div>
 
                      <div class="contact__group">
                         <label for="user_message" class="contact__label">Message</label>
-                        <textarea id="user_message" name="user_message" class="contact__input contact__area" placeholder="Message" required></textarea>
+                        <textarea id="user_message" name="message" class="contact__input contact__area" placeholder="Message" required></textarea>
                      </div>
+
+                     <!-- Spam trap: hidden from people, bots fill it in -->
+                     <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
 
                      <button type="submit" class="button contact__button">
                         Send Message
@@ -472,6 +475,15 @@
                         </div>
                         <i class="ri-arrow-right-up-line contact__arrow"></i>
                      </a>
+
+                     <a href="https://github.com/debanshu-saint" target="_blank" rel="noopener" class="contact__card">
+                        <i class="ri-github-line contact__icon"></i>
+                        <div>
+                           <h3 class="contact__title">GitHub</h3>
+                           <address class="contact__address">github.com/debanshu-saint</address>
+                        </div>
+                        <i class="ri-arrow-right-up-line contact__arrow"></i>
+                     </a>
                   </div>
                </div>
             </div>
@@ -499,6 +511,7 @@
                <ul class="footer__socials">
                   <li><a href="mailto:debanshusaint83@gmail.com" class="footer__social" aria-label="Email"><i class="ri-mail-line"></i></a></li>
                   <li><a href="tel:+917708312739" class="footer__social" aria-label="Phone"><i class="ri-phone-line"></i></a></li>
+                  <li><a href="https://github.com/debanshu-saint" target="_blank" rel="noopener" class="footer__social" aria-label="GitHub"><i class="ri-github-line"></i></a></li>
                </ul>
             </div>
 
@@ -519,9 +532,6 @@
 
       <!--=============== SWIPER JS - Insert link for swiperjs ===============-->
       <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
-
-      <!--=============== EMAIL JS - Insert link to send emails ===============-->
-      <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
       <!--=============== MAIN JS ===============-->
       <script src="assets/js/main.js"></script>
